@@ -108,13 +108,16 @@ The default is 1.0 second between reads, with up to 30% random extra time. Set `
 
 </details>
 
-## Security
+<details>
+<summary><b>Security</b></summary>
 
 - The export and the browser folder contain your data. The browser folder also contains your sign-in credentials. Keep both private. The tool makes them readable only by you (folders `0700`, files `0600`).
 - `launch-source` copies the profile files it needs. It does not open or change your desktop profile.
 - `stop-source` stops only the process that it started. It checks the process ID against the saved command line first.
 - `pull-cloud` refuses archive entries with absolute paths, `..` or links.
 - The OpenMaus adapter connects only to a loopback `http` URL.
+
+</details>
 
 ## Develop
 
