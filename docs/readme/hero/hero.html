@@ -5,50 +5,74 @@
 <title>grokbot-exporter hero</title>
 <link rel="stylesheet" href="hero.css">
 <style>
-  :root { --accent: #8f5f00; }
-  @media (prefers-color-scheme: dark) { :root { --accent: #e2b043; } }
-  .cap { left: 48px; top: 56px; width: 610px; }
-  .cap table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  .cap th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 12px 18px 6px; }
-  .cap th:first-child, .cap th:last-child { text-align: left; }
-  .cap td { padding: 12px 18px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
-  .cap td:first-child { text-align: left; color: var(--ink); font-weight: 600; }
-  .cap td:last-child { text-align: left; }
-  .manifest { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rule); background: color-mix(in oklab, var(--accent) 7%, transparent); font-size: 14px; color: var(--ink-2); }
-  .manifest b { font-family: var(--mono); font-size: 13px; color: var(--ink); font-weight: 600; }
-  .manifest .end { margin-left: auto; }
-  .check { left: 112px; top: 296px; width: 560px; }
-  .check .mono { padding: 12px 18px; font-size: 13px; }
+  :root { --accent: #57534e; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #b8b2ab; } }
+  body {
+    background:
+      radial-gradient(520px 380px at 84% 52%, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%),
+      var(--bg);
+  }
+  .bot { left: 548px; top: 150px; width: 232px; }
+  .bot .who { display: flex; align-items: center; gap: 12px; padding: 16px 18px 14px; }
+  .bot .av { width: 34px; height: 34px; border-radius: 50%; background: var(--bg-2); display: grid; place-items: center; font-weight: 700; font-size: 15px; color: var(--ink-2); }
+  .bot .name { font-weight: 650; font-size: 16px; }
+  .bot .app { font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+  .bot ul { list-style: none; border-top: 1px solid var(--rule); padding: 8px 0; }
+  .bot li { display: flex; justify-content: space-between; padding: 7px 18px; font-size: 14px; color: var(--ink-2); }
+  .bot li b { font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+  .dir { left: 900px; top: 92px; width: 300px; }
+  .dir .head { padding: 14px 18px 10px; font-family: var(--mono); font-size: 14px; font-weight: 700; }
+  .dir .f { display: flex; align-items: center; gap: 10px; padding: 6px 18px; font-family: var(--mono); font-size: 13.5px; color: var(--ink-2); }
+  .dir .f i { width: 11px; height: 14px; border: 1.5px solid var(--ink-3); border-radius: 2px; flex: none; opacity: 0.7; }
+  .dir .f.d i { width: 14px; height: 11px; border-radius: 2px 2px 3px 3px; }
+  .man { margin: 10px 10px 10px; padding: 12px 14px; border-radius: 9px; background: var(--accent); color: var(--bg); }
+  .man .n { font-family: var(--mono); font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; }
+  .man .m { margin-top: 5px; font-size: 13px; opacity: 0.85; }
+  .man .tick { font-family: var(--sans); font-weight: 600; font-size: 13px; }
+
+  .word, .man .m { font-feature-settings: "cv11", "ss01"; }
+  .dir .f i { margin: 0 1.5px; }
+  .dir .f.d i { margin: 0; }
+  svg.links { position: absolute; left: 0; top: 0; width: 1280px; height: 560px; overflow: visible; }
+  .l { fill: none; stroke: var(--ink-3); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: 0.8; }
 </style>
 </head>
 <body>
   <section class="copy">
-    <div class="mark"><i>g</i>grokbot-exporter</div>
+    <div class="word">grokbot-exporter<span>.</span></div>
     <h1>Take your Grok Bot data with you.</h1>
-    <p class="sub">Export chats, skills, routines and files to a private folder that you can check.</p>
-    <div class="proof">
-      <div><b>0.5 s</b><span>between reads</span></div>
-      <div><b>0</b><span>prompts sent</span></div>
-      <div><b>0.70.2</b><span>version tested</span></div>
-    </div>
+    <p class="sub">Chats, skills, routines and files in a private folder you can check.</p>
   </section>
 
-  <div class="stage">
-    <div class="card check">
-      <header><b>after one file changes</b><span class="end bad">checksum failed</span></header>
-      <pre class="mono"><span class="prompt">$</span> echo &gt;&gt; export/reader-transcript.json
-<span class="prompt">$</span> grokbot-exporter check --source export
-<span class="bad">Export checksum failed: reader-transcript.json</span></pre>
-    </div>
+  <svg class="links" viewBox="0 0 1280 560" aria-hidden="true">
+    <path class="l" d="M782 230 C 840 230, 840 200, 896 200"/>
+    <path class="l" d="M782 300 C 840 300, 840 300, 896 300"/>
+    <path d="M888 194 L897 200 L888 206" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M888 294 L897 300 L888 306" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
 
-    <div class="card cap">
-      <header><b>grokbot-exporter capture</b><span class="end">2 bots</span></header>
-      <table>
-        <tr><th>bot</th><th>entries</th><th>pages</th><th>skills</th><th>routines</th><th>status</th></tr>
-        <tr><td>Reader</td><td>5</td><td>4</td><td>2</td><td>1</td><td><span class="pill ok">complete</span></td></tr>
-        <tr><td>Writer</td><td>0</td><td>1</td><td>0</td><td>0</td><td><span class="pill ok">complete</span></td></tr>
-      </table>
-      <div class="manifest"><b>manifest.json</b> SHA-256 for each file<span class="end ok">complete: true</span></div>
+  <div class="card bot">
+    <div class="who"><div class="av">R</div><div><div class="name">Reader</div><div class="app">Grok Bot</div></div></div>
+    <ul>
+      <li>chat entries <b>5</b></li>
+      <li>skills <b>2</b></li>
+      <li>routines <b>1</b></li>
+      <li>cloud files <b>1</b></li>
+    </ul>
+  </div>
+
+  <div class="card dir">
+    <div class="head">export/</div>
+    <div class="f"><i></i>roster.json</div>
+    <div class="f"><i></i>reader-setup.json</div>
+    <div class="f"><i></i>reader-transcript.json</div>
+    <div class="f"><i></i>writer-setup.json</div>
+    <div class="f"><i></i>writer-transcript.json</div>
+    <div class="f d"><i></i>cloud/</div>
+    <div class="man">
+      <div class="n">manifest.json <span class="tick">complete</span></div>
+      <div class="m">SHA-256 for each file</div>
     </div>
   </div>
 </body>

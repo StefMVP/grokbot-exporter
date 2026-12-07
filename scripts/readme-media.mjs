@@ -1,9 +1,9 @@
-// README media from the sample-data demo: banner, terminal captures in both themes, and the demo animation.
-// Usage: CHROMIUM=/usr/bin/chromium node scripts/readme-media.mjs   -> docs/readme/
-// Needs Node.js Playwright (NODE_PATH or a global install), ImageMagick and ffmpeg with libwebp.
+// README demo animation from the sample-data demo. The banner and figures are HTML in docs/readme/hero and docs/readme/figures.
+// Usage: CHROMIUM=/usr/bin/chromium node scripts/readme-media.mjs   -> docs/readme/demo.webp
+// Needs Node.js Playwright (NODE_PATH or a global install) and ffmpeg with libwebp.
 import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -32,7 +32,6 @@ const lines = (s, max) => {
   if (all.length > shown.length) shown.push({ text: `⋯ ${all.length - shown.length} more lines`, cls: 'dim' });
   return shown;
 };
-const block = parts => parts.flatMap(([s, max]) => [{ text: s.command, cls: 'cmd' }, ...lines(s, max)]);
 const css = (t, width) => `
   *{box-sizing:border-box;margin:0}
   body{background:transparent;padding:24px;width:${width + 48}px;font:14px/1.5 "JetBrainsMono NF","JetBrains Mono","Noto Sans Mono",monospace}
@@ -48,42 +47,6 @@ const page = (t, rows, width = 820, title = 'grokbot-exporter') => `<!doctype ht
   <pre id="term">${rows.map(r => `<div class="${r.cls}">${esc(r.text) || ' '}</div>`).join('')}</pre></div>`;
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM, headless: true });
-const ctx = await browser.newContext({ viewport: { width: 1000, height: 800 }, deviceScaleFactor: 2 });
-const tab = await ctx.newPage();
-const shoot = async (html, file) => {
-  await tab.setContent(html);
-  await tab.evaluate(() => document.fonts.ready);
-  await tab.locator('body').screenshot({ path: file, omitBackground: true });
-};
-
-// Captures, light and dark.
-const SCREENS = {
-  capture: block([[step('grokbot-exporter capture')]]),
-  check: block([[step('grokbot-exporter check', 0), 12], [step('echo')], [step('grokbot-exporter check', 1)]]),
-  import: block([[step('grokbot-exporter openmaus apply')], [step('grokbot-exporter openmaus verify'), 16]]),
-};
-for (const [name, rows] of Object.entries(SCREENS))
-  for (const [theme, t] of Object.entries(THEMES)) await shoot(page(t, rows), join(OUT, `${name}-${theme}.png`));
-
-// Banner: 1280x560 at 2x, dark, with the capture window.
-const banner = join(tmp, 'banner.png');
-const win = join(tmp, 'banner-window.png');
-await shoot(page(THEMES.dark, SCREENS.capture.slice(0, 11), 640), win);
-await tab.setViewportSize({ width: 1280, height: 560 });
-await tab.setContent(`<!doctype html><meta charset="utf-8"><style>
-  *{margin:0}body{width:1280px;height:560px;overflow:hidden;background:radial-gradient(circle at 15% 20%,#1f2a44,#0b0f17 60%);
-  font-family:"Liberation Sans",sans-serif;color:#f0f6fc;display:flex;align-items:center}
-  .t{width:540px;padding-left:72px}h1{font:700 44px "JetBrainsMono NF",monospace;letter-spacing:-1px}
-  p{margin-top:18px;font-size:24px;line-height:1.4;color:#9da7b3}img{width:640px;margin-left:24px}</style>
-  <div class="t"><h1>grokbot-exporter</h1><p>Save your Grok Bot chats, skills, routines and files to a private folder you can check.</p></div>
-  <img src="data:image/png;base64,${readFileSync(win).toString('base64')}">`);
-await tab.evaluate(() => document.fonts.ready);
-await tab.screenshot({ path: banner });
-run('magick', [banner, '(', '+clone', '-alpha', 'extract', '-fill', 'black', '-colorize', '100', '-fill', 'white',
-  '-draw', 'roundrectangle 0,0 %[fx:w-1],%[fx:h-1] 36,36', ')', '-alpha', 'off', '-compose', 'CopyOpacity', '-composite', '-strip', join(OUT, 'banner.png')]);
-for (const name of Object.keys(SCREENS)) for (const theme of Object.keys(THEMES))
-  run('magick', [join(OUT, `${name}-${theme}.png`), '-strip', join(OUT, `${name}-${theme}.png`)]);
-
 // Demo: type each export command, then show its real output. 20 fps.
 const demo = [[step('grokbot-exporter capture'), 12], [step('grokbot-exporter pull-cloud'), 8], [step('grokbot-exporter recover-files'), 6],
   [step('grokbot-exporter check', 0), 8], [step('echo')], [step('grokbot-exporter check', 1)]];

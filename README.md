@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
-  <img src="docs/readme/banner-light.webp" width="100%" alt="grokbot-exporter capture shows two bots exported complete with a SHA-256 manifest, and check fails after one transcript file changes">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="grokbot-exporter: one Grok Bot with its chats, skills, routines and cloud files goes to an export folder with a manifest.json that holds a SHA-256 for each file">
 </picture>
 
 # grokbot-exporter
@@ -18,22 +18,10 @@ Export your Grok Bot chats, profiles, skills, routines and files to a private fo
 - **Slow on purpose.** Reads are at least 0.5 seconds apart. The tool does not retry a failed read.
 - **Optional migration.** The [OpenMaus adapter](grokbot_exporter/adapters/openmaus/README.md) converts, imports and verifies an export.
 
-<table>
-  <tr>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/capture-dark.png"><img src="docs/readme/capture-light.png" alt="Capture output with one line for each bot"></picture>
-      <br><b>Capture</b><br><sub>Each bot, page by page</sub>
-    </td>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-dark.png"><img src="docs/readme/check-light.png" alt="Check passes, then fails after a file changes"></picture>
-      <br><b>Check</b><br><sub>Finds a changed file</sub>
-    </td>
-    <td align="center" width="33%">
-      <picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/import-dark.png"><img src="docs/readme/import-light.png" alt="OpenMaus import and complete verification"></picture>
-      <br><b>Import</b><br><sub>Optional OpenMaus adapter</sub>
-    </td>
-  </tr>
-</table>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/check-dark.webp">
+  <img src="docs/readme/check-light.webp" width="100%" alt="One byte is added to reader-transcript.json. check reads each file against manifest.json and stops with Export checksum failed: reader-transcript.json">
+</picture>
 
 ## Quick start
 
@@ -116,10 +104,10 @@ The default is 1.0 second between reads, with up to 30% random extra time. Set `
 
 ```sh
 python -m unittest discover -s tests -v                   # about 80 seconds, no app needed
-CHROMIUM=/usr/bin/chromium node scripts/readme-media.mjs  # remake docs/readme
+CHROMIUM=/usr/bin/chromium node scripts/readme-media.mjs  # remake docs/readme/demo.webp
 ```
 
-The media script needs Node.js Playwright, ImageMagick and ffmpeg.
+The media script needs Node.js Playwright and ffmpeg. The banner and figures are HTML in `docs/readme/hero` and `docs/readme/figures`. Render them with `design media media.toml` in each folder.
 
 ## License
 

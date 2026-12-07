@@ -1,0 +1,10 @@
+out_dir = ".."
+
+[[shots]]
+name = "check"
+url = "check.html"
+width = 1200
+height = 440
+themes = ["light", "dark"]
+formats = ["webp"]
+wait_ms = 300

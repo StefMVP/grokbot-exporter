@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>check finds a changed file</title>
+<link rel="stylesheet" href="../hero/hero.css">
+<style>
+  :root { --accent: #57534e; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #b8b2ab; } }
+  html, body { width: 1200px; height: 440px; }
+  .row .s, .cause .t { font-feature-settings: "cv11", "ss01"; }
+  .cause { left: 40px; top: 196px; width: 390px; white-space: nowrap; padding: 16px 18px; }
+  .cause .t { font-size: 13px; color: var(--ink-3); }
+  .cause .c { margin-top: 6px; font-family: var(--mono); font-size: 14.5px; font-weight: 600; }
+  .run { left: 520px; top: 40px; width: 620px; }
+  .run header { font-family: var(--mono); font-size: 13px; }
+  .row { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; height: 44px; padding: 0 20px; border-top: 1px solid var(--rule); font-size: 14.5px; }
+  .row:first-of-type { border-top: 0; }
+  .row .p { font-family: var(--mono); color: var(--ink-2); }
+  .row .s { font-size: 13px; color: var(--ink-3); }
+  .row i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in oklab, var(--ok) 70%, transparent); }
+  .row.bad { background: color-mix(in oklab, var(--bad) 7%, transparent); box-shadow: inset 3px 0 0 var(--bad); }
+  .row.bad .p { color: var(--ink); font-weight: 650; }
+  .row.bad .s { color: var(--bad); font-weight: 600; }
+  .row.bad i { background: var(--bad); }
+  .row.skip i { background: var(--rule); }
+  .row.skip .p { color: var(--ink-3); }
+  .verdict { padding: 14px 20px; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: 14px; color: var(--bad); display: flex; justify-content: space-between; }
+  .verdict span { color: var(--ink-3); }
+  svg { position: absolute; left: 0; top: 0; width: 1200px; height: 440px; overflow: visible; }
+</style>
+</head>
+<body>
+  <div class="card cause">
+    <div class="t">One byte added after capture</div>
+    <div class="c">echo &gt;&gt; export/reader-transcript.json</div>
+  </div>
+
+  <svg viewBox="0 0 1200 440" aria-hidden="true">
+    <path d="M432 236 C 470 236, 470 272, 512 272" fill="none" stroke="var(--bad)" stroke-width="2"/>
+    <path d="M504 266 L513 272 L504 278" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+
+  <div class="card run">
+    <header><b>grokbot-exporter check --source export</b><span class="end">manifest.json</span></header>
+    <div class="row"><i></i><span class="p">roster.json</span><span class="s">SHA-256 matches</span></div>
+    <div class="row"><i></i><span class="p">capture-summary.json</span><span class="s">SHA-256 matches</span></div>
+    <div class="row"><i></i><span class="p">reader-setup.json</span><span class="s">SHA-256 matches</span></div>
+    <div class="row"><i></i><span class="p">writer-setup.json</span><span class="s">SHA-256 matches</span></div>
+    <div class="row bad"><i></i><span class="p">reader-transcript.json</span><span class="s">SHA-256 differs</span></div>
+    <div class="row skip"><i></i><span class="p">writer-transcript.json</span><span class="s">not read</span></div>
+    <div class="verdict">Export checksum failed: reader-transcript.json<span>exit 2</span></div>
+  </div>
+</body>
+</html>
