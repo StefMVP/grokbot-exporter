@@ -7,8 +7,6 @@
 
 Export your Grok Bot chats, profiles, skills, routines and files to a private folder. A checksum manifest shows that the export is complete.
 
-<img src="docs/readme/demo.webp" alt="Capture two bots, pull cloud files, check the export, then find a changed file" width="100%">
-
 ## Why
 
 - **All your bot data.** Chat history, profiles, skills, routines, tasks, channels, memories, files and library documents.
@@ -104,7 +102,6 @@ The default is 1.0 second between reads, with up to 30% random extra time. Set `
 
 ```sh
 python -m unittest discover -s tests -v                   # about 80 seconds, no app needed
-CHROMIUM=/usr/bin/chromium node scripts/readme-media.mjs  # remake docs/readme/demo.webp
 ```
 
 The media script needs Node.js Playwright and ffmpeg. The banner and figures are HTML in `docs/readme/hero` and `docs/readme/figures`. Render them with `design media media.toml` in each folder.
