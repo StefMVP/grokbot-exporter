@@ -1,18 +1,11 @@
-<p align="center">
-  <img src="docs/readme/banner.png" alt="grokbot-exporter: save your Grok Bot data to a private folder you can check" width="100%">
-</p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.webp">
+  <img src="docs/readme/banner-light.webp" width="100%" alt="grokbot-exporter capture shows two bots exported complete with a SHA-256 manifest, and check fails after one transcript file changes">
+</picture>
 
-<p align="center">
-  <b>Export your Grok Bot chats, profiles, skills, routines and files to a private folder.</b><br>
-  A checksum manifest shows that the export is complete. An optional adapter imports it into OpenMaus.
-</p>
+# grokbot-exporter
 
-<p align="center">
-  <img src="https://img.shields.io/badge/license-MIT-3fb950?style=flat-square" alt="MIT license">
-  <img src="https://img.shields.io/badge/python-3.11%2B-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.11+">
-  <img src="https://img.shields.io/badge/platform-Linux-8e8e93?style=flat-square&logo=linux&logoColor=white" alt="Linux">
-  <img src="https://img.shields.io/badge/Grok%20Bot-0.70.2-0d1117?style=flat-square" alt="Checked with Grok Bot 0.70.2">
-</p>
+Export your Grok Bot chats, profiles, skills, routines and files to a private folder. A checksum manifest shows that the export is complete.
 
 <img src="docs/readme/demo.webp" alt="Capture two bots, pull cloud files, check the export, then find a changed file" width="100%">
 
@@ -44,7 +37,7 @@
 
 ## Quick start
 
-You need Linux, Python 3.11+, Node.js 22+, [Playwright CLI](https://www.npmjs.com/package/@playwright/cli) and the Grok Bot desktop app, signed in.
+You need Linux, Python 3.11 or later, Node.js 22 or later, [Playwright CLI](https://www.npmjs.com/package/@playwright/cli) and the Grok Bot desktop app, signed in. The tool is checked with Grok Bot 0.70.2.
 
 ```sh
 git clone https://github.com/StefMVP/grokbot-exporter.git && cd grokbot-exporter

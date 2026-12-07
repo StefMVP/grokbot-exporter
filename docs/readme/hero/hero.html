@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>grokbot-exporter hero</title>
+<link rel="stylesheet" href="hero.css">
+<style>
+  :root { --accent: #8f5f00; }
+  @media (prefers-color-scheme: dark) { :root { --accent: #e2b043; } }
+  .cap { left: 48px; top: 56px; width: 610px; }
+  .cap table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cap th { text-align: right; font-weight: 500; color: var(--ink-3); font-size: 12px; padding: 12px 18px 6px; }
+  .cap th:first-child, .cap th:last-child { text-align: left; }
+  .cap td { padding: 12px 18px; border-top: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+  .cap td:first-child { text-align: left; color: var(--ink); font-weight: 600; }
+  .cap td:last-child { text-align: left; }
+  .manifest { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-top: 1px solid var(--rule); background: color-mix(in oklab, var(--accent) 7%, transparent); font-size: 14px; color: var(--ink-2); }
+  .manifest b { font-family: var(--mono); font-size: 13px; color: var(--ink); font-weight: 600; }
+  .manifest .end { margin-left: auto; }
+  .check { left: 112px; top: 296px; width: 560px; }
+  .check .mono { padding: 12px 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+  <section class="copy">
+    <div class="mark"><i>g</i>grokbot-exporter</div>
+    <h1>Take your Grok Bot data with you.</h1>
+    <p class="sub">Export chats, skills, routines and files to a private folder that you can check.</p>
+    <div class="proof">
+      <div><b>0.5 s</b><span>between reads</span></div>
+      <div><b>0</b><span>prompts sent</span></div>
+      <div><b>0.70.2</b><span>version tested</span></div>
+    </div>
+  </section>
+
+  <div class="stage">
+    <div class="card check">
+      <header><b>after one file changes</b><span class="end bad">checksum failed</span></header>
+      <pre class="mono"><span class="prompt">$</span> echo &gt;&gt; export/reader-transcript.json
+<span class="prompt">$</span> grokbot-exporter check --source export
+<span class="bad">Export checksum failed: reader-transcript.json</span></pre>
+    </div>
+
+    <div class="card cap">
+      <header><b>grokbot-exporter capture</b><span class="end">2 bots</span></header>
+      <table>
+        <tr><th>bot</th><th>entries</th><th>pages</th><th>skills</th><th>routines</th><th>status</th></tr>
+        <tr><td>Reader</td><td>5</td><td>4</td><td>2</td><td>1</td><td><span class="pill ok">complete</span></td></tr>
+        <tr><td>Writer</td><td>0</td><td>1</td><td>0</td><td>0</td><td><span class="pill ok">complete</span></td></tr>
+      </table>
+      <div class="manifest"><b>manifest.json</b> SHA-256 for each file<span class="end ok">complete: true</span></div>
+    </div>
+  </div>
+</body>
+</html>
